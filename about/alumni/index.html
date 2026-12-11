@@ -60,8 +60,91 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Site-wide stylesheet (THE ONLY custom CSS file) -->
+    <!-- Site-wide stylesheet -->
     <link rel="stylesheet" href="../../css/style.css">
+
+    <!-- Alumni card styles (page-specific; you may move this block into css/style.css) -->
+    <style>
+        .alumni-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 2rem 1.25rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(15, 61, 19, 0.06);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+        .alumni-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(15, 61, 19, 0.14);
+            border-color: #4CAF50;
+        }
+        .alumni-photo {
+            width: 9.5rem;
+            height: 9.5rem;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 3px #4CAF50, 0 8px 18px rgba(0, 0, 0, 0.15);
+            background: #F7F8F3;
+            flex-shrink: 0;
+            margin-bottom: 1.1rem;
+        }
+        .alumni-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .alumni-role {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #1B5E20;
+            background: #E8F5E9;
+            padding: .25rem .75rem;
+            border-radius: 9999px;
+            margin: .5rem 0 .85rem;
+        }
+        .alumni-info {
+            font-size: .8rem;
+            line-height: 1.45;
+            color: #6b7280;
+            margin-bottom: .35rem;
+        }
+        .alumni-info strong { color: #374151; }
+        .alumni-socials {
+            margin-top: auto;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: .6rem;
+        }
+        .alumni-socials a {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #F7F8F3;
+            color: #1B5E20;
+            border: 1px solid #e5e7eb;
+            transition: all .2s ease;
+        }
+        .alumni-socials a:hover {
+            background: #1B5E20;
+            color: #fff;
+            border-color: #1B5E20;
+        }
+    </style>
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -189,8 +272,8 @@
                             <div class="bg-white rounded-lg shadow-xl border border-gray-100 py-2">
                                 <a href="../../get-involved/volunteer/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Volunteer With Us</a>
                                 <a href="../../get-involved/membership/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Become a Member</a>
-                                <a href="../../get-involved/donation/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Donation & Support</a>
-                                <a href="../../get-involved/collaboration/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Partner & Collaborate</a>
+                                <a href="../../get-involved/donation/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Donation &amp; Support</a>
+                                <a href="../../get-involved/collaboration/" class="block px-4 py-2 hover:bg-emerald-50 hover:text-brandPrimary transition-colors">Partner &amp; Collaborate</a>
                             </div>
                         </div>
                     </div>
@@ -244,8 +327,8 @@
             <div id="mGI" class="hidden pl-4 space-y-1 border-l-2 border-brandLeaf ml-3">
                 <a href="../../get-involved/volunteer/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Volunteer With Us</a>
                 <a href="../../get-involved/membership/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Become a Member</a>
-                <a href="../../get-involved/donation/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Donation & Support</a>
-                <a href="../../get-involved/collaboration/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Partner & Collaborate</a>
+                <a href="../../get-involved/donation/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Donation &amp; Support</a>
+                <a href="../../get-involved/collaboration/" class="block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-emerald-50 hover:text-brandPrimary">Partner &amp; Collaborate</a>
             </div>
 
             <a href="../../contact/" class="block mt-2 px-3 py-2.5 rounded-md font-semibold text-center bg-brandPrimary text-white hover:bg-brandDark">Contact</a>
@@ -266,185 +349,134 @@
         <section class="py-16 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                <!-- =====================================================
-                     EDITOR NOTE
-                     Each card below is a placeholder. Do NOT publish
-                     invented personal information. Replace with real,
-                     consented alumni details. Copy a card block to add
-                     another alumni profile.
-                     ===================================================== -->
                 <div class="bg-brandSoftBg border border-dashed border-brandPrimary/40 rounded-xl p-4 mb-10 text-sm text-gray-600">
-    <i class="fa-solid fa-circle-info text-brandPrimary mr-1.5"></i>
-    SHEAC alumni include former Presidents who continue to contribute to forestry,
-    environmental research, education, and conservation through their professional careers.
-</div>
+                    <i class="fa-solid fa-circle-info text-brandPrimary mr-1.5"></i>
+                    SHEAC alumni include former Presidents and members who continue to contribute to forestry,
+                    environmental research, education, policy, and conservation through their professional careers.
+                </div>
 
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- =====================================================
-         ALUMNI 1 — SUMAN BHATTARAI
-         ===================================================== -->
-    <article class="person-card">
+                    <!-- ALUMNI 1 — SUMAN BHATTARAI -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/suman.jpg" alt="Suman Bhattarai — Former President of SHEAC" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Suman Bhattarai</h3>
+                        <span class="alumni-role">Former President, SHEAC</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Tribhuvan University, Institute of Forestry</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Assistant Professor</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/suman.bhattarai.7547" target="_blank" rel="noopener noreferrer" aria-label="Suman Bhattarai Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.researchgate.net/profile/Suman-Bhattarai-4" target="_blank" rel="noopener noreferrer" aria-label="Suman Bhattarai ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                        </div>
+                    </article>
 
-        <div class="person-photo">
-            <img src="../../images/suman.jpg"
-                 alt="Suman Bhattarai — Former President of SHEAC"
-                 loading="lazy">
-        </div>
+                    <!-- ALUMNI 2 — MAHAMAD SAYAB MIYA -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/sayab.jpg" alt="Mahamad Sayab Miya — Former President of SHEAC" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Mahamad Sayab Miya</h3>
+                        <span class="alumni-role">Former President, SHEAC</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> University of Arkansas at Fayetteville</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Senior Research Assistant; PhD in Entomology</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/sayab.miya.99" target="_blank" rel="noopener noreferrer" aria-label="Mahamad Sayab Miya Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.researchgate.net/profile/Mahamad-Miya-2" target="_blank" rel="noopener noreferrer" aria-label="Mahamad Sayab Miya ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                        </div>
+                    </article>
 
-        <div class="person-content">
+                    <!-- ALUMNI 3 — SAKSHAM SIGDEL -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/sakxam.jpg" alt="सक्षम सिग्देल — Former President of SHEAC" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Sakshyam Sigdel</h3>
+                        <span class="alumni-role">Former President, SHEAC</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Division Forest Office, Rapti</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Forest Officer</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/saksham.sigdel" target="_blank" rel="noopener noreferrer" aria-label="Saksham Sigdel Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.facebook.com/Division-forest-office-Rapti-344069468779862/" target="_blank" rel="noopener noreferrer" aria-label="Division Forest Office Rapti Facebook"><i class="fa-solid fa-building"></i></a>
+                        </div>
+                    </article>
 
-            <h3 class="text-lg font-bold font-heading text-brandDark">
-                Suman Bhattarai
-            </h3>
+                    <!-- ALUMNI 4 — SUMAN ACHARYA -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/suman%20acharya.jpg" alt="Suman Acharya — Former President of SHEAC" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Suman Acharya</h3>
+                        <span class="alumni-role">Former President, SHEAC</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> University of Central Florida (UCF)</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Assistant Professor of Environmental Security, School of Politics, Security, and International Affairs (SPSIA)</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/fortsuhray" target="_blank" rel="noopener noreferrer" aria-label="Suman Acharya Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        </div>
+                    </article>
 
-            <p class="person-role">
-                Former President, SHEAC
-            </p>
+                    <!-- ALUMNI 5 — GANDHIV KAFLE -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/Gandhiv%20Kafle.jpg" alt="Gandhiv Kafle — SHEAC Alumnus" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Gandhiv Kafle</h3>
+                        <span class="alumni-role">SHEAC Alumnus</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Faculty of Forestry, Agriculture and Forestry University (AFU), Hetauda</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Associate Professor</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/drgandhivkafle" target="_blank" rel="noopener noreferrer" aria-label="Gandhiv Kafle Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.researchgate.net/profile/Gandhiv-Kafle" target="_blank" rel="noopener noreferrer" aria-label="Gandhiv Kafle ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                            <a href="https://www.facebook.com/Faculty-of-Forestry-Afu-Hetauda-890688247964198/" target="_blank" rel="noopener noreferrer" aria-label="Faculty of Forestry, AFU Hetauda Facebook"><i class="fa-solid fa-building"></i></a>
+                        </div>
+                    </article>
 
-            
+                    <!-- ALUMNI 6 — DEEPAK GAUTAM -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/Deepak%20Gautam.jpg" alt="Deepak Gautam — SHEAC Alumnus" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Deepak Gautam</h3>
+                        <span class="alumni-role">SHEAC Alumnus</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Institute of Forestry, Pokhara, Nepal</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Assistant Professor</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/deepak.gautam.tutunga" target="_blank" rel="noopener noreferrer" aria-label="Deepak Gautam Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.researchgate.net/profile/Deepak-Gautam" target="_blank" rel="noopener noreferrer" aria-label="Deepak Gautam ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                        </div>
+                    </article>
 
-            <p class="text-xs text-gray-500">
-                <strong>Current Affiliation:</strong>
-                Tribhuvan University, Institute of Forestry
-            </p>
+                    <!-- ALUMNI 7 — KEDAR BARAL -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/Kedar%20Baral.jpg" alt="Kedar Baral — SHEAC Alumnus" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Kedar Baral</h3>
+                        <span class="alumni-role">SHEAC Alumnus</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Ministry of Forest and Environment, Bagmati Province</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Province Secretary</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/baralkedar" target="_blank" rel="noopener noreferrer" aria-label="Kedar Baral Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.facebook.com/Ministry-of-Forest-and-Environment-Bagmati-Province-494402723749769/" target="_blank" rel="noopener noreferrer" aria-label="Ministry of Forest and Environment, Bagmati Province Facebook"><i class="fa-solid fa-building"></i></a>
+                        </div>
+                    </article>
 
-            <p class="text-xs text-gray-500">
-                <strong>Current Position:</strong>
-                Assistant Professor
-            </p>
+                    <!-- ALUMNI 8 — PRAMOD BHATTARAI -->
+                    <article class="alumni-card">
+                        <div class="alumni-photo">
+                            <img src="../../images/alumni/Pramod%20Bhattarai.jpg" alt="Pramod Bhattarai — SHEAC Alumnus" loading="lazy">
+                        </div>
+                        <h3 class="text-lg font-bold font-heading text-brandDark">Pramod Bhattarai</h3>
+                        <span class="alumni-role">SHEAC Alumnus</span>
+                        <p class="alumni-info"><strong>Current Affiliation:</strong> Ministry of Forest and Environment, Lumbini Province, Dang</p>
+                        <p class="alumni-info"><strong>Current Position:</strong> Provincial Secretary</p>
+                        <div class="alumni-socials">
+                            <a href="https://www.facebook.com/pramod4us" target="_blank" rel="noopener noreferrer" aria-label="Pramod Bhattarai Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.facebook.com/Ministry-of-Forest-and-Environment-Lumbini-Province-Dang-642121335656564/" target="_blank" rel="noopener noreferrer" aria-label="Ministry of Forest and Environment, Lumbini Province Facebook"><i class="fa-solid fa-building"></i></a>
+                        </div>
+                    </article>
 
-            <div class="person-socials pt-2">
-
-                <a href="https://www.facebook.com/suman.bhattarai.7547"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Suman Bhattarai Facebook">
-                    <i class="fa-brands fa-facebook"></i>
-                </a>
-
-                <a href="https://www.researchgate.net/profile/Suman-Bhattarai-4"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Suman Bhattarai ResearchGate">
-                    <i class="fa-brands fa-researchgate"></i>
-                </a>
-
-            </div>
-        </div>
-    </article>
-
-
-    <!-- =====================================================
-         ALUMNI 2 — MAHAMAD SAYAB MIYA
-         ===================================================== -->
-    <article class="person-card">
-
-        <div class="person-photo">
-            <img src="../../images/sayab.jpg"
-                 alt="Mahamad Sayab Miya — Former President of SHEAC"
-                 loading="lazy">
-        </div>
-
-        <div class="person-content">
-
-            <h3 class="text-lg font-bold font-heading text-brandDark">
-                Mahamad Sayab Miya
-            </h3>
-
-            <p class="person-role">
-                Former President, SHEAC
-            </p>
-
-            
-
-            <p class="text-xs text-gray-500">
-                <strong>Current Affiliation:</strong>
-                University of Arkansas at Fayetteville
-            </p>
-
-            <p class="text-xs text-gray-500">
-                <strong>Current Position:</strong>
-                Senior Research Assistant; PhD in Entomology
-            </p>
-
-            <div class="person-socials pt-2">
-
-                <a href="https://www.facebook.com/sayab.miya.99"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Mahamad Sayab Miya Facebook">
-                    <i class="fa-brands fa-facebook"></i>
-                </a>
-
-                <a href="https://www.researchgate.net/profile/Mahamad-Miya-2"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Mahamad Sayab Miya ResearchGate">
-                    <i class="fa-brands fa-researchgate"></i>
-                </a>
-
-            </div>
-        </div>
-    </article>
-
-
-    <!-- =====================================================
-         ALUMNI 3 — SAKSHAM SIGDEL
-         ===================================================== -->
-    <article class="person-card">
-
-        <div class="person-photo">
-            <img src="../../images/sakxam.jpg"
-             alt="सक्षम सिग्देल — Former President of SHEAC"
-             loading="lazy">
-        </div>
-
-        <div class="person-content">
-
-            <h3 class="text-lg font-bold font-heading text-brandDark">
-                सक्षम सिग्देल
-            </h3>
-
-            <p class="person-role">
-                Former President, SHEAC
-            </p>
-
-            
-            <p class="text-xs text-gray-500">
-                <strong>Current Affiliation:</strong>
-                Division Forest Office, Rapti
-            </p>
-
-            <p class="text-xs text-gray-500">
-                <strong>Current Position:</strong>
-                Forest Officer
-            </p>
-
-            <div class="person-socials pt-2">
-
-                <a href="https://www.facebook.com/saksham.sigdel"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Saksham Sigdel Facebook">
-                    <i class="fa-brands fa-facebook"></i>
-                </a>
-
-                <a href="https://www.facebook.com/Division-forest-office-Rapti-344069468779862/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Division Forest Office Rapti Facebook">
-                    <i class="fa-solid fa-building"></i>
-                </a>
-
-            </div>
-        </div>
-    </article>
-
-</div>
-
-        
-        </article>
                 </div>
 
                 <div class="mt-12 card p-6 text-center">
